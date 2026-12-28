@@ -2,3 +2,13 @@
 type = "file"
 url = "https://raw.githubusercontent.com/catppuccin/bat/main/themes/Catppuccin%20Mocha.tmTheme"
 refreshPeriod = "168h"
+
+[".config/yazi/flavors/catppuccin-mocha.yazi/flavor.toml"]
+type = "file"
+url = "https://raw.githubusercontent.com/yazi-rs/flavors/main/catppuccin-mocha.yazi/flavor.toml"
+refreshPeriod = "168h"
+
+[".config/yazi/flavors/catppuccin-mocha.yazi/tmtheme.xml"]
+type = "file"
+url = "https://raw.githubusercontent.com/yazi-rs/flavors/main/catppuccin-mocha.yazi/tmtheme.xml"
+refreshPeriod = "168h"
