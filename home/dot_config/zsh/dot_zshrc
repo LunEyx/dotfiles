@@ -1,0 +1,72 @@
+# Homebrew (Apple Silicon)
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+  fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+fi
+
+# User binaries & deduplicated PATH
+path=("$HOME/.local/bin" $path)
+typeset -U path PATH fpath FPATH
+
+# Default editor
+export EDITOR="nvim"
+export VISUAL="nvim"
+
+# Explicit Emacs-style line editing (Ctrl-A/E/R) even when EDITOR=nvim
+bindkey -e
+
+# History (stored in XDG_STATE_HOME)
+export HISTFILE="$XDG_STATE_HOME/zsh/history"
+mkdir -p "${HISTFILE:h}"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+setopt INTERACTIVE_COMMENTS
+
+# Completion styling (pairs with fzf-tab)
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' menu no
+zstyle ':completion:*:descriptions' format '[%d]'
+zstyle ':completion:*:git-checkout:*' sort false
+if (( $+commands[eza] )); then
+  zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
+  zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza -1 --color=always $realpath'
+fi
+
+# Sheldon plugin manager (compinit, fzf-tab, zsh-autosuggestions, fast-syntax-highlighting)
+(( $+commands[sheldon] )) && eval "$(sheldon source)"
+
+# Runtime & tool version manager
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+
+# Fuzzy finder (backed by fd + bat)
+if (( $+commands[fd] )); then
+  export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+  export FZF_ALT_C_COMMAND='fd --type d --strip-cwd-prefix --hidden --follow --exclude .git'
+fi
+export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+if (( $+commands[bat] )); then
+  export FZF_CTRL_T_OPTS="--preview 'bat --style=numbers --color=always --line-range :200 {}'"
+fi
+(( $+commands[fzf] )) && source <(fzf --zsh)
+
+# Smart directory jumping (z / zi)
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+
+# Enhanced shell history (Ctrl-R; remove --disable-up-arrow to also bind Up arrow)
+(( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
+
+# Prompt
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+
+# Personal aliases & helpers
+[[ -f "$ZDOTDIR/aliases.zsh" ]] && source "$ZDOTDIR/aliases.zsh"
+
+# Optional machine-local overrides (untracked)
+[[ -f "$ZDOTDIR/local.zsh" ]] && source "$ZDOTDIR/local.zsh"

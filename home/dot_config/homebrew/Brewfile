@@ -1,0 +1,26 @@
+# Core dotfiles & shell management
+brew "chezmoi"
+brew "sheldon"
+brew "starship"
+brew "mise"
+
+# Shell history, navigation & fuzzy finding
+brew "atuin"
+brew "zoxide"
+brew "fzf"
+
+# Git & VCS
+brew "gh"
+brew "git-delta"
+brew "git-lfs"
+brew "lazygit"
+brew "jj"
+
+# Modern Unix CLI replacements
+brew "fd"
+brew "ripgrep"
+brew "bat"
+brew "eza"
+brew "yazi"
+brew "jq"
+brew "fx"

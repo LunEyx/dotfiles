@@ -1,0 +1,41 @@
+shell = "zsh"
+
+[templates]
+defer = "{{ hooks?.pre | nl }}{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}{{ hooks?.post | nl }}"
+
+[plugins.zsh-defer]
+github = "romkatv/zsh-defer"
+
+# Extra Zsh completions added to fpath before compinit
+[plugins.zsh-completions]
+github = "zsh-users/zsh-completions"
+apply = ["fpath"]
+
+# Initialize completion system once per day (cached in XDG_CACHE_HOME)
+[plugins.compinit]
+inline = '''
+() {
+  setopt local_options extended_glob
+  autoload -Uz compinit
+  local dump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+  mkdir -p "${dump:h}"
+  if [[ ! -f "$dump" || -n "$dump"(#qN.mh+24) ]]; then
+    compinit -d "$dump"
+  else
+    compinit -C -d "$dump"
+  fi
+}
+'''
+
+# Must load after compinit and before autosuggestions / syntax-highlighting
+[plugins.fzf-tab]
+github = "Aloxaf/fzf-tab"
+
+# Deferred plugins load asynchronously right after the first prompt renders
+[plugins.zsh-autosuggestions]
+github = "zsh-users/zsh-autosuggestions"
+apply = ["defer"]
+
+[plugins.fast-syntax-highlighting]
+github = "zdharma-continuum/fast-syntax-highlighting"
+apply = ["defer"]

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Copy stdin to system clipboard via OSC 52 (works over SSH and multiplexers)
+data="$(base64 | tr -d '\r\n')"
+printf '\033]52;c;%s\a' "$data"

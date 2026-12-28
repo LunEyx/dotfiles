@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+agy -p "$@" --output-format stream-json | jq --unbuffered -rj '
+  def dim: "\u001b[2m\(.)\u001b[0m";
+  def cyan: "\u001b[36m\(.)\u001b[0m";
+  def green: "\u001b[32m\(.)\u001b[0m";
+  def red: "\u001b[31m\(.)\u001b[0m";
+  def fmt_sec: "\((. * 10 | round) / 10)s";
+  def tool_arg:
+    (.tool_info.parameters // {}) |
+    (.CommandLine // .AbsolutePath // .TargetFile // .DirectoryPath // .SearchPath // .Query // tojson) |
+    gsub("\n"; " ") |
+    if length > 140 then .[:137] + "..." else . end;
+
+  if .event == "init" then
+    ("▶ \(.init.model) | \(.init.permission_mode) | \(.conversation_id)\n\n" | dim)
+  elif .event == "step_update" then
+    .step_update |
+    if .step_type == "tool" and .state == "ACTIVE" then
+      ("⚙ \(.tool_name)" | cyan) + " " + (tool_arg | dim) + "\n"
+    elif .step_type == "tool" and .state == "DONE" then
+      ([(.tool_info.output // "") | capture("Command exited with code (?<code>[0-9]+)").code] | .[0]) as $code |
+      (if ($code // "0") == "0" then ("  ✓" | green) else ("  ✗ exit \($code)" | red) end) +
+      (" \((.duration_seconds // 0) | fmt_sec)\n\n" | dim)
+    elif .step_type == "agent_response" and .text_delta then
+      .text_delta
+    else
+      empty
+    end
+  elif .event == "result" then
+    .result |
+    "\n" + ("─" * 50 | dim) + "\n" +
+    (if .status == "SUCCESS" then ("✓ \(.status)" | green) else ("✗ \(.status)" | red) end) +
+    (" | \((.duration_seconds // 0) | fmt_sec) | in:\(.usage.input_tokens) cache:\(.usage.cache_read_tokens) out:\(.usage.output_tokens) think:\(.usage.thinking_tokens)\n" | dim)
+  else
+    empty
+  end
+'

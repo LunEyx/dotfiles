@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+
+# External themes hash: {{ include ".chezmoiexternal.toml" | sha256sum }}
+
+if ! command -v bat >/dev/null 2>&1; then
+  if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  fi
+fi
+
+if command -v bat >/dev/null 2>&1; then
+  bat cache --build
+fi
