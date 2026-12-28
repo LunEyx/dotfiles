@@ -1,2 +1,8 @@
 [tools]
-uv = "0.13.13"
+node = "lts"
+pnpm = "latest"
+python = "latest"
+uv = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "python"]
