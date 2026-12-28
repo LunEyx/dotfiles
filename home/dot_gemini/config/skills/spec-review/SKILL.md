@@ -14,8 +14,8 @@ Strict read-only reviewer for feature specs, task contracts, and Beads Epic/Task
 - **Clarity & scope:** Unambiguous Goal, explicit Non-Goals, and clear public interfaces/exports without scope bloat or oversized tasks.
 - **Invariants & edge cases:** Cheap/read-only guards ordered before expensive checks or mutations, explicit negative invariants (what must *not* happen), failure/rollback behavior, and real repo tool/config/hook constraints.
 - **Right abstraction level:** Flag over-prescribed internal mechanics (private variable/helper names, literal control-flow order) that could hinder good local design.
-- **DAG & parallelism (if multi-task):** Missing or cyclic dependencies, or file overlap between parallel siblings that would cause merge conflicts.
-- **Testability:** Concrete behavioral acceptance criteria (positive, negative, and boundary/error paths) without brittle static-prose assertions.
+- **DAG & parallelism (if multi-task):** Missing or cyclic dependencies, missing shared-config/hook/worktree prerequisites, or file overlap between parallel siblings that would cause merge conflicts.
+- **Testability & verification:** Concrete behavioral acceptance criteria (positive, negative, and boundary/error paths) without brittle static-prose assertions, plus explicit verification commands/gates (for tasks/plans).
 
 ## Output
 
