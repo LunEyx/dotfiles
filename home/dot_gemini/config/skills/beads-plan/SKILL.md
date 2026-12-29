@@ -15,6 +15,6 @@ Turn an agreed spec (e.g. from `/grill-me`) or feature idea into a Beads Epic an
      - **Description:** Goal and explicit Non-Goals.
      - **Design:** Public files/exports, ordering and negative invariants (what must *not* happen), and real external/tool/repo-hook edge cases.
      - **Acceptance:** Concrete behavioral test scenarios (positive, negative, and boundary/error paths) plus any task-specific verification checks beyond the repo's default verification gates.
-3. **Pre-audit:** Launch a read-only `strict-reviewer` subagent in `/spec-review` mode to audit the proposed Epic, contracts, and DAG. Resolve all Blocker and Warning findings before presenting.
+3. **Pre-audit:** Launch a read-only `strict-reviewer` subagent with `/spec-review` to audit the proposed Epic, contracts, and DAG. Resolve all Blocker and Warning findings before presenting.
 4. **Approval gate:** Present a concise summary table (Epic, waves/order, types, dependencies, touched files, key contract highlights) and wait for explicit user approval.
 5. **Create in Beads:** After approval, create the Epic, child tasks, and dependencies in `bd`, verify no cycles with `bd dep cycles`, and report the created IDs and initial `bd ready` wave.

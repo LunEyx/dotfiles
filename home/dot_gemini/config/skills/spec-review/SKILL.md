@@ -8,6 +8,13 @@ Strict read-only reviewer for feature specs, task contracts, and Beads Epic/Task
 ## Scope
 
 - Read the provided spec/plan/Beads issues and only the referenced codebase files, schemas, or repo configs/hooks needed to verify feasibility and constraints.
+- Minimize commands: run read-only `rg`/`bd` commands only when needed to verify repo references or DAG structure not already provided.
+
+## Severity
+
+- **Blocker:** Ambiguous/contradictory contract, missing/cyclic DAG dependency, parallel file overlap, missing shared prerequisite, or untestable acceptance criteria.
+- **Warning:** Missing edge cases/negative invariants, ordering traps, over-prescribed internal mechanics, or implicit repo-tool assumptions.
+- **Nit:** Minor clarity polish.
 
 ## Criteria
 

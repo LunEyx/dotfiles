@@ -15,10 +15,10 @@ Act as **Coder** in this session and delegate read-only reviews to the `strict-r
 ## Workflow
 
 1. **Implement & commit (`<sha1>`):** Execute `/impl`.
-2. **Initial review:** Delegate to `strict-reviewer` using `/code-review` on `<sha1>` with the task Goal/Contract.
+2. **Initial review:** Launch a `strict-reviewer` subagent using `/code-review` on `<sha1>` with the task Goal/Contract (keep its conversation ID for follow-up rounds).
 3. **Fix & follow-up (max 2 rounds):**
    - Stop immediately on `LGTM`, no Blockers/Warnings, a dispute, or oscillation.
    - Execute `/fix-review` for accepted Blockers/Warnings and commit (`<new-sha>`).
-   - Delegate to `strict-reviewer` using `/follow-up-code-review` on `git diff <prev-sha>..<new-sha>` (passing prior findings and noting skipped Nits).
+   - Reuse the same `strict-reviewer` session via `send_message` using `/follow-up-code-review` on `git diff <prev-sha>..<new-sha>` (noting skipped Nits).
    - Stop on `LGTM`, oscillation, or after follow-up review #2.
 4. **Report:** Final status (`LGTM`, `Stopped — blocked (oscillation/dispute/verification)`, or `Stopped after 2 follow-up reviews`), follow-up rounds used (`0`–`2`), commit SHA(s), uncommitted-edits note if bailed out, and any remaining findings or skipped Nits.

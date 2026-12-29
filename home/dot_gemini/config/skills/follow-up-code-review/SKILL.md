@@ -3,13 +3,12 @@ name: follow-up-code-review
 description: Follow-up read-only review of committed fixes after an earlier code review. Only activate when explicitly invoked via /follow-up-code-review.
 ---
 
-Focused read-only follow-up review of committed fixes.
+Focused read-only follow-up review of committed fixes, run in the same session as `/code-review` (inheriting its contract, severity definitions, and prior findings).
 
 ## Scope
 
-- Inspect the specified commit/range, or `git diff <last-reviewed-sha>..HEAD` (falling back to `git show HEAD` if no prior commit is in context).
-- If any target reviewed file has uncommitted edits and reviewing uncommitted changes was not requested, stop and ask to commit first.
-- Re-read only changed files and relevant contract/config context needed to verify the fixes.
+- Review the fix diff provided in the prompt directly; only run `git diff <last-reviewed-sha>..HEAD` (or the specified range) if no diff was provided.
+- Minimize commands and reads: reuse existing session context and only read changed files or run read-only `rg`/`git` when the diff alone cannot verify a fix, regression, or caller.
 
 ## Criteria
 
